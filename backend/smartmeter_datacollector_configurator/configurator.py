@@ -18,9 +18,7 @@ def retrieve_config(config_dir: str) -> ConfigDto:
     dto = ConfigDto()
     for sec in parser.sections():
         if sec.startswith("reader"):
-            dto.meters.append(MeterDto.parse_obj(
-                dict(parser.items(sec))
-            ))
+            dto.meters.append(MeterDto.from_flat_dict(dict(parser.items(sec))))
         elif sec.startswith("sink"):
             sink_dict = dict(parser.items(sec))
             if "type" not in sink_dict:
@@ -45,7 +43,7 @@ def write_config_from_dto(config_dir: str, config: ConfigDto) -> None:
     for i, meter in enumerate(config.meters):
         sec_name = f"reader{i}"
         parser.add_section(sec_name)
-        parser[sec_name] = meter.dict(exclude_none=True)
+        parser[sec_name] = meter.to_flat_dict()
     sinks = (config.mqtt_sink, config.logger_sink)
     for i, sink in enumerate(sinks):
         if not sink:
