@@ -13,7 +13,7 @@ For managing dependency packages and virtualenv [poetry](https://python-poetry.o
 
 ### Requirements
 
-* Python >= 3.10, <= 3.14
+* Python >= 3.11, <= 3.15
 * [`poetry`](https://python-poetry.org/)
 * Optional software packages
   * debhelper
