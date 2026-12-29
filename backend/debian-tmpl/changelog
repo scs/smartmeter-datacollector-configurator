@@ -1,3 +1,14 @@
+smartmeter-datacollector-configurator (2.1.0-1) unstable; urgency=low
+
+  * add support per-meter scaling and unit conversion (PR #18)
+  * frontend: update all dependencies
+  * frontend: update node to LTS version 26
+  * backend: remove support for Python 3.10
+  * backend: update Python dependencies
+  * ci: update Github workflow dependencies
+
+ -- Supercomputing Systems AG <info@scs.ch>  Tue, 29 Dec 2026 11:10:00 +0100
+
 smartmeter-datacollector-configurator (2.0.0-1) unstable; urgency=low
 
   * frontend: upgrade to Vue 3 with Vite; upgrade to node 22 (LTS)
